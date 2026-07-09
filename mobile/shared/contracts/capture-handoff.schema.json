@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://camera-aiming-coach/contracts/capture-handoff.schema.json",
+  "title": "CaptureHandoff",
+  "description": "Metadata accompanying a captured frame at a trust boundary (share sheet or opt-in cloud). The image bytes travel out of band; this describes disposition and asserts sanitization. Intentionally carries NO location.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["disposition", "exifStripped", "capturedAtMs", "consentConfirmed"],
+  "properties": {
+    "disposition": {
+      "type": "string",
+      "enum": ["discard", "saveLocal", "shareApp", "cloudReader"],
+      "description": "What the user chose to do with the frame."
+    },
+    "exifStripped": {
+      "type": "boolean",
+      "const": true,
+      "description": "MUST be true on any path that persists or transmits (threat model #3)."
+    },
+    "capturedAtMs": {
+      "type": "number",
+      "description": "Monotonic time the frame was captured."
+    },
+    "consentConfirmed": {
+      "type": "boolean",
+      "description": "Whether an explicit, accessible, per-use confirmation was obtained. MUST be true for shareApp and cloudReader."
+    },
+    "cloudVendor": {
+      "type": ["string", "null"],
+      "description": "Disclosed ZDR vendor id when disposition == cloudReader; null otherwise."
+    },
+    "qualityConfidence": {
+      "type": "number", "minimum": 0, "maximum": 1,
+      "description": "Engine's confidence the frame is well-composed (for downstream telemetry only)."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "disposition": { "enum": ["shareApp", "cloudReader"] } } },
+      "then": { "properties": { "consentConfirmed": { "const": true }, "exifStripped": { "const": true } } }
+    },
+    {
+      "if": { "properties": { "disposition": { "const": "cloudReader" } } },
+      "then": { "required": ["cloudVendor"], "properties": { "cloudVendor": { "type": "string" } } }
+    }
+  ]
+}

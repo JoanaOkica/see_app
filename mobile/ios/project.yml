@@ -1,0 +1,42 @@
+# XcodeGen spec for CameraAimingCoach.xcodeproj (see CameraAimingCoach.xcodeproj/README.md).
+# Run: xcodegen generate
+name: CameraAimingCoach
+options:
+  bundleIdPrefix: coach.aiming.camera
+  deploymentTarget:
+    iOS: "16.0"
+
+packages:
+  CameraAimingCoach:
+    path: .
+
+targets:
+  CameraAimingCoach:
+    type: application
+    platform: iOS
+    sources:
+      - path: App           # SwiftUI/UIKit shell (camera preview, consent, settings UI)
+    dependencies:
+      - package: CameraAimingCoach
+    info:
+      path: App/Info.plist
+      properties:
+        NSCameraUsageDescription: >-
+          Camera-Aiming Coach uses your camera to help you aim at a document or
+          object. Pictures stay on your phone unless you choose to save or send them.
+        UILaunchScreen: {}
+
+  CameraAimingCoachTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/UnitTests, Tests/SecurityTests]
+    dependencies:
+      - target: CameraAimingCoach
+      - package: CameraAimingCoach
+
+  CameraAimingCoachUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests/AccessibilityTests]
+    dependencies:
+      - target: CameraAimingCoach

@@ -1,0 +1,26 @@
+/* Guidance cues — terse, consistent verbs (docs/ACCESSIBILITY_GUIDELINES.md §2).
+   Spoken text is resolved from these keys; never hardcoded in code. */
+"cue.pointattarget" = "Point at the document";
+"cue.moveleft" = "Move left";
+"cue.moveright" = "Move right";
+"cue.moveup" = "Move up";
+"cue.movedown" = "Move down";
+"cue.tiltup" = "Tilt up";
+"cue.tiltdown" = "Tilt down";
+"cue.rotatelevel" = "Rotate to level";
+"cue.closer" = "Closer";
+"cue.farther" = "Farther";
+"cue.reduceglare" = "Reduce glare, tilt slightly";
+"cue.holdsteady" = "Hold steady";
+"cue.capturing" = "Hold steady, capturing";
+"cue.captured" = "Captured, opening reader";
+"cue.error" = "Something went wrong. Move the phone and try again";
+
+/* Consent / permission — plain language, front-loaded purpose (a11y §5). */
+"consent.camera.purpose" = "Camera-Aiming Coach uses your camera to help you aim at a document or object. Pictures stay on your phone.";
+"consent.camera.dataHandling" = "No picture is saved or sent unless you choose to.";
+"consent.camera.allow" = "Allow camera access";
+"consent.camera.decline" = "Not now";
+"consent.camera.granted" = "Camera access on.";
+"consent.camera.deniedRecovery" = "Camera access is off. Open Settings to turn it on, then come back.";
+"consent.camera.tryAgain" = "Camera access wasn't set. Try again.";

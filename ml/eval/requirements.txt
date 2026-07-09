@@ -1,0 +1,3 @@
+# Evaluation is intentionally stdlib-only for the core metrics so it runs in CI
+# without heavyweight deps. pytest is used to run the metric tests.
+pytest>=8.0

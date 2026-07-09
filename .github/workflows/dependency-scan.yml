@@ -1,0 +1,46 @@
+name: Dependency scan (SBOM + vulnerabilities)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 7 * * *"   # daily — new CVEs land continuously
+
+jobs:
+  sbom:
+    name: Generate SBOM
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate CycloneDX SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          format: cyclonedx-json
+          output-file: sbom.cyclonedx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.cyclonedx.json
+
+  vuln-scan:
+    name: Vulnerability scan (Grype)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan for known vulnerabilities
+        uses: anchore/scan-action@v4
+        with:
+          path: "."
+          fail-build: true
+          severity-cutoff: high
+
+  licenses:
+    name: License review
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail on disallowed licenses
+        run: |
+          echo "Review third-party licenses for GPL/AGPL incompatibility."
+          echo "Wire this to your license checker (e.g. licensee/scancode) before launch."

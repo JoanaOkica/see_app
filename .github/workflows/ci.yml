@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-core:
+    name: iOS core (SwiftPM unit + security tests)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show toolchain
+        run: swift --version
+      - name: Build core
+        working-directory: mobile/ios
+        run: swift build
+      - name: Test core (UnitTests + SecurityTests)
+        working-directory: mobile/ios
+        run: swift test
+
+  android-core:
+    name: Android core (JVM unit + security tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Unit + security tests
+        working-directory: mobile/android
+        run: ./gradlew test --stacktrace
+
+  ml-eval:
+    name: ML eval metrics
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r ml/eval/requirements.txt
+      - name: Test metrics
+        working-directory: ml/eval
+        run: pytest -q
+
+  contracts:
+    name: Validate shared JSON Schemas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate schemas are well-formed
+        run: |
+          npx --yes ajv-cli@5 compile \
+            -s mobile/shared/contracts/frame-metrics.schema.json \
+            -s mobile/shared/contracts/guidance-cue.schema.json \
+            -s mobile/shared/contracts/capture-handoff.schema.json

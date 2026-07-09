@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spoken/label strings resolved from cue.* and consent.* keys — never
+     hardcoded in code (docs/ACCESSIBILITY_GUIDELINES.md §2). -->
+<resources>
+    <string name="app_name">Camera-Aiming Coach</string>
+
+    <!-- Guidance cues (terse, consistent verbs) -->
+    <string name="cue.point_at_target">Point at the document</string>
+    <string name="cue.move_left">Move left</string>
+    <string name="cue.move_right">Move right</string>
+    <string name="cue.move_up">Move up</string>
+    <string name="cue.move_down">Move down</string>
+    <string name="cue.tilt_up">Tilt up</string>
+    <string name="cue.tilt_down">Tilt down</string>
+    <string name="cue.rotate_level">Rotate to level</string>
+    <string name="cue.closer">Closer</string>
+    <string name="cue.farther">Farther</string>
+    <string name="cue.reduce_glare">Reduce glare, tilt slightly</string>
+    <string name="cue.hold_steady">Hold steady</string>
+    <string name="cue.capturing">Hold steady, capturing</string>
+    <string name="cue.captured">Captured, opening reader</string>
+    <string name="cue.error">Something went wrong. Move the phone and try again</string>
+
+    <!-- Consent / permission (plain language, front-loaded) -->
+    <string name="consent.camera.purpose">Camera-Aiming Coach uses your camera to help you aim at a document or object. Pictures stay on your phone.</string>
+    <string name="consent.camera.dataHandling">No picture is saved or sent unless you choose to.</string>
+    <string name="consent.camera.allow">Allow camera access</string>
+    <string name="consent.camera.decline">Not now</string>
+    <string name="consent.camera.granted">Camera access on.</string>
+    <string name="consent.camera.deniedRecovery">Camera access is off. Open Settings to turn it on, then come back.</string>
+    <string name="consent.camera.tryAgain">Camera access wasn\'t set. Try again.</string>
+</resources>

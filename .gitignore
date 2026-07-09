@@ -1,0 +1,43 @@
+# Secrets & local config
+.env
+*.local
+**/secrets/*.value
+**/secrets/*.secret
+
+# macOS / Xcode
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Android / Gradle
+.gradle/
+/local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+captures/
+
+# Python (ml/)
+__pycache__/
+*.pyc
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+
+# ML model binaries are tracked via Git LFS, not committed raw (see mobile/shared/models/README.md)
+*.mlmodel filter=lfs
+*.tflite filter=lfs
+
+# Node (tooling only)
+node_modules/
+
+# Logs & scratch
+*.log
+tmp/

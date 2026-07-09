@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://camera-aiming-coach/contracts/frame-metrics.schema.json",
+  "title": "FrameMetrics",
+  "description": "Per-frame, non-reversible scalars derived on-device from the camera and IMU. These are the ONLY values that reach the Guidance Engine — never the pixels themselves (see docs/DATA_FLOW_DIAGRAM.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["targetFound", "timestampMs"],
+  "properties": {
+    "timestampMs": {
+      "type": "number",
+      "description": "Monotonic capture time of the source frame, milliseconds."
+    },
+    "targetFound": {
+      "type": "boolean",
+      "description": "Whether a document/object rectangle was detected this frame."
+    },
+    "edgeCoverage": {
+      "type": "number", "minimum": 0, "maximum": 1,
+      "description": "Fraction of the detected target's perimeter that lies inside the frame (1 = fully in-frame)."
+    },
+    "framingOffset": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Target-centroid offset from frame center, normalized to [-1, 1] per axis. (0,0) = centered.",
+      "properties": {
+        "dx": { "type": "number", "minimum": -1, "maximum": 1 },
+        "dy": { "type": "number", "minimum": -1, "maximum": 1 }
+      },
+      "required": ["dx", "dy"]
+    },
+    "fillRatio": {
+      "type": "number", "minimum": 0, "maximum": 1,
+      "description": "Fraction of frame area the target occupies; proxy for distance."
+    },
+    "skewAngle": {
+      "type": "number", "minimum": -90, "maximum": 90,
+      "description": "Dominant target edge angle vs. horizontal, degrees. 0 = square-on."
+    },
+    "blurScore": {
+      "type": "number", "minimum": 0, "maximum": 1,
+      "description": "0 = sharp, 1 = fully blurred (from variance-of-Laplacian / focus signal)."
+    },
+    "glareRatio": {
+      "type": "number", "minimum": 0, "maximum": 1,
+      "description": "Fraction of the target area that is blown-out highlight."
+    },
+    "motion": {
+      "type": "number", "minimum": 0,
+      "description": "Device motion magnitude from the IMU; used to detect 'held steady'."
+    }
+  }
+}

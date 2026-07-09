@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://camera-aiming-coach/contracts/guidance-cue.schema.json",
+  "title": "GuidanceCue",
+  "description": "The single instruction the Guidance Engine emits per decision. At most one cue is active at a time (see docs/ACCESSIBILITY_GUIDELINES.md §2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["state", "kind"],
+  "properties": {
+    "state": {
+      "type": "string",
+      "enum": ["searching", "framing", "quality", "stabilizing", "capturing", "handoff", "error"],
+      "description": "The engine state that produced this cue."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "pointAtTarget", "moveLeft", "moveRight", "moveUp", "moveDown",
+        "tiltUp", "tiltDown", "rotateLevel", "closer", "farther",
+        "reduceGlare", "holdSteady", "capturing", "captured", "error"
+      ],
+      "description": "Fixed, terse vocabulary. Consistency lets expert users react instantly."
+    },
+    "speech": {
+      "type": "string",
+      "description": "Localized spoken text for this cue (resolved from a string table, not hardcoded English)."
+    },
+    "urgency": {
+      "type": "integer", "minimum": 0, "maximum": 3,
+      "description": "0 informational … 3 critical (e.g. error). Higher urgency may interrupt a lower one."
+    },
+    "haptic": {
+      "type": "string",
+      "enum": ["none", "tick", "rising", "steadyPulse", "confirm", "errorBuzz"],
+      "description": "Haptic pattern conveying state independently of audio."
+    },
+    "earcon": {
+      "type": "string",
+      "enum": ["none", "targetFound", "stabilizing", "capture", "error"],
+      "description": "Optional non-speech audio marking a state transition."
+    }
+  }
+}

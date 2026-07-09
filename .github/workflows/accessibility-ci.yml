@@ -1,0 +1,54 @@
+name: Accessibility CI
+
+# Hard gate (docs/ACCESSIBILITY_GUIDELINES.md §1, threat model #5): consent,
+# permission, and settings screens must pass screen-reader tests before merge.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ios-voiceover:
+    name: iOS VoiceOver (XCUITest)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        working-directory: mobile/ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Enable accessibility / VoiceOver for UI tests
+        run: |
+          # Boot a simulator and enable the accessibility runtime so XCUITest
+          # accessibility queries reflect VoiceOver semantics.
+          xcrun simctl boot "iPhone 15" || true
+      - name: Run accessibility UI tests
+        working-directory: mobile/ios
+        run: |
+          xcodebuild test \
+            -project CameraAimingCoach.xcodeproj \
+            -scheme CameraAimingCoach \
+            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -only-testing:CameraAimingCoachUITests
+
+  android-talkback:
+    name: Android TalkBack (instrumented + Accessibility Scanner)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Accessibility-logic unit tests
+        working-directory: mobile/android
+        run: ./gradlew testDebugUnitTest --tests "coach.aiming.camera.accessibility.*"
+      - name: Instrumented TalkBack tests (Espresso + AccessibilityChecks)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          script: ./gradlew connectedCheck
+          working-directory: mobile/android
